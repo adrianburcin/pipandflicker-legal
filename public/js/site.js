@@ -211,4 +211,21 @@
     abtn.setAttribute("aria-expanded", "false");
     abtn.hidden = false;
   }
+
+  /* 9 ── the header's Press link (English pages): shown only while it leaves the top bar as it was;
+     on a narrow phone with large text it steps aside (the footer's Press kit link stays) */
+  var press = document.querySelector(".topbar .toplink-press");
+  if (press) {
+    var bar = press.closest(".topbar");
+    var fitPress = function () {   // the bar without the link vs with it: same height, nothing sticking out
+      press.hidden = true;
+      var h0 = bar.offsetHeight;
+      press.hidden = false;
+      press.hidden = !(bar.offsetHeight <= h0 + 1 && bar.scrollWidth <= bar.clientWidth + 1);
+    };
+    fitPress();
+    window.addEventListener("resize", fitPress);
+    if (window.MutationObserver) new MutationObserver(fitPress).observe(doc, { attributes: true, attributeFilter: ["data-ts", "class"] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPress);
+  }
 })();

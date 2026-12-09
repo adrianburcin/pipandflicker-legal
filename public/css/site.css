@@ -79,6 +79,10 @@ html:has(body.legal) { scroll-padding-top: 92px; }   /* a focused link never hid
 .toplink { display: none; min-height: 44px; align-items: center; padding: 0 12px; font-size: 0.9375rem; text-decoration: none; color: var(--text); text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
 .toplink:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 760px) { .toplink { display: inline-flex; } }
+.toplink-press { display: inline-flex; white-space: nowrap; overflow-wrap: normal; -webkit-hyphens: manual; hyphens: manual; }   /* the press kit link stays on phones too (Support lives in the footer there) */
+@media (max-width: 759px) { .toplink-press { padding: 0 8px; } }
+html[data-ts] .toplink-press { font-size: min(0.9375rem, 19px); }   /* a top-bar word, held like the bar itself, so the bar stays one row on a phone */
+.toplink-press[hidden] { display: none; }
 
 /* hero */
 .hero { position: relative; min-height: max(640px, 100svh); overflow: clip; isolation: isolate; display: flex; align-items: flex-end; }
